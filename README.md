@@ -8,13 +8,13 @@ Run JavaScript and TypeScript tests with Bun from Quack. Inspect expected and re
 
 ## Install
 
-**In development.** Use a local build of [Quack](https://github.com/QuackEditor/quack) with extension API 2 and its matching `quack-ext`. The extension runs in local projects.
+Use [Quack 0.36.0](https://github.com/QuackEditor/Quack/releases/tag/v0.36.0) or later with a local project. Bun Tests requires extension API 2.
 
-1. Clone the repository with `git clone https://github.com/QuackEditor/quack-ext-bun-tests.git`.
-2. Open a project in Quack. In the command palette (`Ctrl+Shift+P`), choose **Extensions: Load Folder** and select `quack-ext-bun-tests`.
-3. Search for **Bun Tests** in the palette. Review the permissions the first time you run a command in this project.
+1. Open **Settings → Extensions**, search for **Bun Tests** (`quack.bun-tests`) and choose **Install**.
+2. Open the command palette with `Ctrl+Shift+P` and type **Bun Tests**.
+3. Choose a command and review the permissions the first time you use it in each project.
 
-After the directory release, search **Settings → Extensions** for **Bun Tests** (`quack.bun-tests`) and choose **Install**.
+You can also run **Extensions: Install from Git** and paste `https://github.com/QuackEditor/quack-ext-bun-tests.git`.
 
 ## Try a nested test
 
@@ -72,7 +72,7 @@ If the saved file differs at the cursor or the runner cannot identify a unique t
 
 ## Develop
 
-From this checkout, with Bun and Quack’s `quack-ext` on your PATH, run the following commands.
+Clone the repository and choose **Extensions: Load Folder** to try local changes. From this checkout, with Bun and Quack’s `quack-ext` on your PATH, run the following commands.
 
 ```sh
 bun install --frozen-lockfile
