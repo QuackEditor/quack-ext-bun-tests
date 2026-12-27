@@ -1,54 +1,86 @@
-# Quack extension template
+![Bun Tests icon](assets/bun-tests.png)
 
-Start a [Quack](https://github.com/QuackEditor/Quack) extension from here. The **Word Count** extension at the top of this repository counts words in the active document. Replace it with your own. `examples/` has more to learn from.
+# Bun Tests
 
-## Start
+Run JavaScript and TypeScript tests with Bun from Quack. Inspect expected and received values, rerun one nested test, or find tests affected by your changes.
 
-1. Choose **Use this template** on GitHub and clone your new repository.
-2. Set your own `id`, `name`, `description`, `author`, `license` and `categories` in `quack.json`. The `id` looks like `publisher.name`. Keep it once people use your extension.
-3. Install TypeScript with [bun](https://bun.sh): `bun install`
-4. In Quack, open the command palette, choose **Extensions: Load Folder** and pick the folder.
+![Bun Tests shows Checkout results and the failed assertion in Problems](assets/bun-tests-results-2x.png)
 
-Try **Count Words** under the name you chose on an open document. [See the result in Quack](assets/word-count-notice.png).
+## Install
 
-Delete `examples/` and the `types:examples` script when you no longer need them, and put your own name in `LICENSE`.
+**In development.** Use a local build of [Quack](https://github.com/QuackEditor/quack) with extension API 2 and its matching `quack-ext`. The extension runs in local projects.
 
-## Check and test
+1. Clone the repository with `git clone https://github.com/QuackEditor/quack-ext-bun-tests.git`.
+2. Open a project in Quack. In the command palette (`Ctrl+Shift+P`), choose **Extensions: Load Folder** and select `quack-ext-bun-tests`.
+3. Search for **Bun Tests** in the palette. Review the permissions the first time you run a command in this project.
 
-`quack-ext` comes with Quack.
+After the directory release, search **Settings → Extensions** for **Bun Tests** (`quack.bun-tests`) and choose **Install**.
 
-```sh
-quack-ext check .
-quack-ext test .
+## Try a nested test
+
+Install [Bun](https://bun.com/) on PATH. In a scratch project save the following as `price.test.ts`.
+
+```ts
+import { describe, expect, test } from "bun:test"
+
+function total(price: number, quantity: number) {
+  return price * (quantity || 1)
+}
+
+describe("Checkout", () => {
+  test("handles an empty basket", () => {
+    expect(total(1499, 0)).toBe(0)
+  })
+})
 ```
 
-`check` builds the extension, compares it with `quack.json` and checks the types. `test` runs `src/*.test.ts` against a fake editor. `bun run types` only checks the types.
+1. Put the caret on `expect` and choose **Bun Tests: Run Test at Cursor**.
+2. Click **handles an empty basket** in Results to read the assertion. **Problems** takes you to the source line. The expected total is 0 and the actual total is 1499.
+3. Change the calculation to `price * quantity`. Choose **Rerun Failed Tests** and **Save All and Run**. Check that the problem disappears.
 
-`.quack/quack.d.ts` documents the whole API. After an update of Quack, run `quack-ext types .` to refresh it. `AGENTS.md` has the instructions for AI agents.
+## Commands
 
-## Examples
+| Command | What it does |
+| --- | --- |
+| Run Test at Cursor | Run the enclosing test in the current saved file. |
+| Run Test File | Run the tests declared in this file. |
+| Rerun Failed Tests | Retry the failures from the most recent run. |
+| Run All Tests | Run the entire project suite. |
+| Run Again | Repeat the previous target even after moving the caret. |
+| Run Affected Tests | Use `bun test --changed` in a Git project. A clean project can have no affected tests. |
+| Open Test Results | Show the results sidebar. The status bar opens it too. |
+| Show Output | Read the captured output in Quack. |
+| Clear Results | Clear the last run, Problems and the status entry. |
+| Reset Save Preference | Ask again when this project has unsaved changes. |
 
-Load the folder of an example to try it. Click its icon to see a screenshot.
+The sidebar shows progress, failures, passes, skips and durations when the runner reports them. Click a test for details or right-click for **Run This Test**. Use **Extensions: Cancel Running Commands** to stop a run.
 
-| Example | Shows |
-|---|---|
-| <a href="examples/sort-lines/assets/sort-selection.png"><img src="examples/sort-lines/assets/sort-lines.png" width="28" alt="Preview Sort Lines"></a> [Sort Lines](examples/sort-lines/src/main.ts) | Changing a document as one undo step, giving way when the user types, setting the selection, saving, and suggesting a shortcut |
-| <a href="examples/headings/assets/markdown-sidebar.png"><img src="examples/headings/assets/headings.png" width="28" alt="Preview Headings"></a> [Headings](examples/headings/src/main.ts) | A sidebar view that follows the current document and opens a place in it |
-| <a href="examples/npm-package/assets/npm-lookup.png"><img src="examples/npm-package/assets/npm-package.png" width="28" alt="Preview npm Package"></a> [npm Package](examples/npm-package/src/main.ts) | A prompt, an HTTP request and a page |
-| <a href="examples/typescript-check/assets/typescript-errors.png"><img src="examples/typescript-check/assets/typescript-check.png" width="28" alt="Preview TypeScript Check"></a> [TypeScript Check](examples/typescript-check/src/main.ts) | Saving, running a program that `quack.json` names and listing its errors in the Problems panel |
-| <a href="examples/build/assets/build-diagnostics.png"><img src="examples/build/assets/build.png" width="28" alt="Preview Build"></a> [Build](examples/build/src/main.ts) | The same with a command that the user types in, such as `make` or `./gradlew build` |
-| <a href="examples/language-server/assets/go-mod-trust.png"><img src="examples/language-server/assets/language-server.png" width="28" alt="Preview Go Module Files"></a> [Language Server](examples/language-server/quack.json) | Problems, hover and more for another language with `quack.json` alone, without code |
-| [Issues & Pull Requests](https://github.com/QuackEditor/quack-ext-issues) | In its own repository: accounts, Git and several services behind one interface |
+## Drafts and permissions
 
-To start from an example, copy its `quack.json`, `assets/` and any `src/` directory to the top. Change `$schema` to `./.quack/manifest.schema.json`.
+Quack asks once per project to read open documents and project files and to run the [declared commands](quack.json). The executable and flags are fixed. Quack checks project paths and escapes test names. Tests and their dependencies run with your user permissions. Only allow trusted projects. A change of repository or permissions requires approval again.
 
-## Publish
+With unsaved files, **Save All and Run** writes every named draft first, including unrelated changes. **Run Saved Files** leaves drafts alone. **Cancel** starts nothing. Untitled tabs stay untouched. An “Always” choice applies only to this runner in this project. A failed save stops the run.
 
-1. Replace the sample icon and screenshots in `assets/` with your own, or remove the optional fields and files. Paths are relative to the folder containing `quack.json`. Use PNG or JPEG files under 4 MiB each and up to six screenshots.
-2. Describe the extension and its permissions in your README. Run `quack-ext check .` and `quack-ext test .` before pushing the repository to GitHub.
-3. [Submit your repository URL](https://github.com/QuackEditor/extensions/issues/new?template=submit.yml) to [Quack Extensions](https://github.com/QuackEditor/extensions). Once the entry merges and the registry publishes it, users can find it in **Settings → Extensions → Discover**.
-4. For each release, raise `version` and tag the matching commit, for example `v1.0.0` for `1.0.0`. The registry checks for new tags daily.
+If the saved file differs at the cursor or the runner cannot identify a unique target, it offers a wider scope or cancellation. Check the offered scope before accepting. A command has ten minutes and 1 MiB of captured output. Large runs can show **Incomplete results**. Narrow the scope to see the rest.
 
-You can always share the Git URL directly. **Extensions: Install from Git** installs the latest commit of the default branch.
+## Bun behavior and troubleshooting
 
-The types here can be newer than the Quack that you have. If `check` complains about something in `quack.json`, update Quack or run `quack-ext types .`.
+- **Run All Tests** runs `bun test` at the project root. **Run Test File** supplies a project-relative path. **Run Test at Cursor** also supplies an anchored `-t` filter for the full suite and test name. The sidebar displays `Checkout > handles an empty basket` while Bun’s filter uses spaces.
+- Literal `describe`, `test` and `it` calls are recognized. Generated names, duplicate names and ambiguous lines can require a file run. Filtering can still execute file setup and hooks.
+- **No affected tests?** Use a Bun version with `--changed` in a Git working tree. A clean working tree can produce an empty run. It is reported separately from a pass.
+- **No rows or source link?** Check `bun test ./price.test.ts` in a terminal. The parser reads Bun’s default console output. A custom reporter, unusual stack frame or syntax error can leave only the log. **Show Output** keeps it available.
+
+## Develop
+
+From this checkout, with Bun and Quack’s `quack-ext` on your PATH, run the following commands.
+
+```sh
+bun install --frozen-lockfile
+quack-ext types .
+quack-ext check . --json
+quack-ext test . --json
+```
+
+Check that `types` says `passed`. Use **Extensions: Reload** after changing the manifest or source. The tests use Quack’s fake editor. Repeat the walkthrough above in a scratch project to check the actual tools and UI.
+
+Created from [QuackEditor/quack-ext-template](https://github.com/QuackEditor/quack-ext-template). [MIT license](LICENSE).

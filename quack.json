@@ -1,20 +1,84 @@
 {
   "$schema": "./.quack/manifest.schema.json",
-  "id": "example.my-extension",
-  "name": "Word Count",
-  "version": "0.1.1",
-  "description": "Count the words in the current document, including unsaved edits.",
+  "id": "quack.bun-tests",
+  "name": "Bun Tests",
+  "version": "0.1.0",
+  "description": "Run Bun tests by file or cursor. Rerun failures and find tests affected by your changes.",
   "author": "QuackEditor",
   "license": "MIT",
-  "categories": ["Writing", "Productivity"],
-  "icon": "assets/word-count.png",
-  "screenshots": ["assets/word-count-notice.png"],
-  "api": 1,
+  "categories": [
+    "Testing",
+    "Bun",
+    "TypeScript"
+  ],
+  "icon": "assets/bun-tests.png",
+  "screenshots": [
+    "assets/bun-tests-results-2x.png"
+  ],
+  "api": 2,
   "main": "src/main.ts",
   "commands": {
-    "count": { "title": "Count Words" }
+    "resultsView": { "title": "Open Test Results" },
+    "all": {
+      "title": "Run All Tests"
+    },
+    "file": {
+      "title": "Run Test File"
+    },
+    "cursor": {
+      "title": "Run Test at Cursor"
+    },
+    "failed": {
+      "title": "Rerun Failed Tests"
+    },
+    "again": {
+      "title": "Run Again"
+    },
+    "output": {
+      "title": "Show Output"
+    },
+    "clear": {
+      "title": "Clear Results"
+    },
+    "reset": {
+      "title": "Reset Save Preference"
+    },
+    "special": {
+      "title": "Run Affected Tests"
+    }
+  },
+  "views": {
+    "results": {
+      "title": "Results"
+    }
   },
   "permissions": {
-    "documents": "read"
+    "documents": "read",
+    "project": "read",
+    "programs": {
+      "all": [
+        "bun",
+        "test"
+      ],
+      "special": [
+        "bun",
+        "test",
+        "--changed"
+      ]
+    },
+    "targets": {
+      "file": [
+        "bun",
+        "test",
+        "{file}"
+      ],
+      "one": [
+        "bun",
+        "test",
+        "{file}",
+        "-t",
+        "{names}"
+      ]
+    }
   }
 }
