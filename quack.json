@@ -15,7 +15,7 @@
   "screenshots": [
     "assets/bun-tests-results-2x.png"
   ],
-  "api": 2,
+  "api": 4,
   "main": "src/main.ts",
   "commands": {
     "resultsView": { "title": "Open Test Results" },
@@ -23,7 +23,9 @@
       "title": "Run All Tests"
     },
     "file": {
-      "title": "Run Test File"
+      "title": "Run Test File",
+      "menus": ["tab", "file"],
+      "when": { "extensions": [".js", ".jsx", ".ts", ".tsx", ".mjs", ".mjsx", ".mts", ".mtsx", ".cjs", ".cjsx", ".cts", ".ctsx"] }
     },
     "cursor": {
       "title": "Run Test at Cursor"

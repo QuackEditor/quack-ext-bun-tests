@@ -13,6 +13,16 @@ const pass = file + ':\n(pass) Cart > price (zero) [1.50ms]\n'
 const fail = file + ':\n(pass) tax [3.1ms]\nerror: wrong\n    at /app/' + file
   + ':4:9\n(fail) Cart > price (zero) [2.41ms]\n'
 
+for (const kind of ['tab', 'file'] as const) {
+  test('Run Test File uses the clicked ' + kind, async () => {
+    if (kind === 'tab') editor.setDocument('other.txt', 'unrelated')
+    editor.setFile(file, source)
+    editor.setProgram('file', { output: pass })
+    await run('file', { kind, path: file })
+    assert.equal(editor.targets, [fileTarget])
+  })
+}
+
 test('duplicate names offer just the file', async () => {
   open(3, source.replace('})\n})', '})\n  it(\'price (zero)\', () => {})\n})'))
   editor.answer('Cancel')
