@@ -6,9 +6,11 @@ Run JavaScript and TypeScript tests with Bun from Quack. Inspect expected and re
 
 ![Bun Tests shows Checkout results and the failed assertion in Problems](assets/bun-tests-results-2x.png)
 
+Right-click a JavaScript or TypeScript test file in the file tree or right-click its tab and choose **Run Test File**. You can leave another file active.
+
 ## Install
 
-Use [Quack 0.36.0](https://github.com/QuackEditor/Quack/releases/tag/v0.36.0) or later with a local project. Bun Tests requires extension API 2.
+Use [Quack 0.43.0](https://github.com/QuackEditor/Quack/releases/tag/v0.43.0) or later with a local project. Bun Tests requires extension API 4.
 
 1. Open **Settings → Extensions**, search for **Bun Tests** (`quack.bun-tests`) and choose **Install**.
 2. Open the command palette with `Ctrl+Shift+P` and type **Bun Tests**.
