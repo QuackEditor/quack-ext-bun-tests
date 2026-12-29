@@ -79,7 +79,7 @@ export async function parse(res: ExecResult): Promise<Case[]> {
     const name = m[3]!
     const key = path + '\n' + name.replace(/ > /g, ' ')
     counts.set(key, (counts.get(key) ?? 0) + 1)
-    list.push({ name, group: path, state, time: m[4] ?? '', log: log.trim() || line,
+    list.push({ name, group: path, file: path, state, time: m[4] ?? '', log: log.trim() || line,
       problem: state === 'fail' ? diagnostic(log, path) : undefined, job: single(path, name),
       fallback: { program: 'file', label: path, target: { path } } })
     log = ''

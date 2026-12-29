@@ -13,9 +13,9 @@
   ],
   "icon": "assets/bun-tests.png",
   "screenshots": [
-    "assets/bun-tests-results-2x.png"
+    "assets/bun-tests-native-summary-2x.png"
   ],
-  "api": 4,
+  "api": 11,
   "main": "src/main.ts",
   "commands": {
     "resultsView": { "title": "Open Test Results" },
@@ -51,7 +51,8 @@
   },
   "views": {
     "results": {
-      "title": "Results"
+      "icon": "flask",
+      "title": "Bun Tests"
     }
   },
   "permissions": {
