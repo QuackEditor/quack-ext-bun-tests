@@ -2,7 +2,7 @@
   "$schema": "./.quack/manifest.schema.json",
   "id": "quack.bun-tests",
   "name": "Bun Tests",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Run Bun tests by file or cursor. Rerun failures and find tests affected by your changes.",
   "author": "QuackEditor",
   "license": "MIT",
