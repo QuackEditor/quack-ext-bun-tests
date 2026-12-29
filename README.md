@@ -4,13 +4,13 @@
 
 Run JavaScript and TypeScript tests with Bun from Quack. Inspect expected and received values, rerun one nested test, or find tests affected by your changes.
 
-![Bun Tests shows Checkout results and the failed assertion in Problems](assets/bun-tests-results-2x.png)
+![Bun Tests shows the Shipping suite and a linked assertion in Output](assets/bun-tests-native-summary-2x.png)
 
 Right-click a JavaScript or TypeScript test file in the file tree or right-click its tab and choose **Run Test File**. You can leave another file active.
 
 ## Install
 
-Use [Quack 0.43.0](https://github.com/QuackEditor/Quack/releases/tag/v0.43.0) or later with a local project. Bun Tests requires extension API 4.
+Use a local project and a Quack build with extension API 11.
 
 1. Open **Settings → Extensions**, search for **Bun Tests** (`quack.bun-tests`) and choose **Install**.
 2. Open the command palette with `Ctrl+Shift+P` and type **Bun Tests**.
@@ -55,7 +55,7 @@ describe("Checkout", () => {
 | Clear Results | Clear the last run, Problems and the status entry. |
 | Reset Save Preference | Ask again when this project has unsaved changes. |
 
-The sidebar shows progress, failures, passes, skips and durations when the runner reports them. Click a test for details or right-click for **Run This Test**. Use **Extensions: Cancel Running Commands** to stop a run.
+Use the buttons in the sidebar header to run all tests, a file or the test at the cursor. Hover for labels. More actions appear under **…**. Expand files and suites to see individual tests. The first failing branch opens automatically. Click a test for details in **Output**, or right-click for **Run This Test**. Click the summary to return to the report. Choose **Log** in the channel menu for the full captured transcript. Click a linked failure location to jump to the assertion. Use **Extensions: Cancel Running Commands** to stop a run.
 
 ## Drafts and permissions
 
